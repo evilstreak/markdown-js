@@ -23,7 +23,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git://github.com/evilstreak/markdown-js.git"
+    "url": "git+https://github.com/evilstreak/markdown-js.git"
   },
   "main": "./lib/index.js",
   "bin": {
@@ -57,4 +57,5 @@
   "engines": {
     "node": ">=0.10.0"
   }
+  ,"homepage": "https://github.com/evilstreak/markdown-js"
 }

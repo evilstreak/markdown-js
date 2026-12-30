@@ -577,3 +577,20 @@ test( "header_in_paragraph", function(t, md){
   t.equivalent( md.toTree("Foo\n#Title\nBar", [ "markdown" ]), tree, "Header in praragraph" );
   t.equivalent( md.toTree("Foo\n\n#Title\n\nBar", [ "markdown" ]), tree, "Header in praragraph" );
 });
+
+test( "maruku_block_meta", function(t) {
+  t.equivalent(
+    Markdown.toHTMLTree( "Foo: Bar  \n{: style=\" key: value; }", "Maruku" ),
+    [ "html", { foo: "Bar  " } ],
+    "block_meta does not throw when stripped block is document_meta" );
+
+  t.equivalent(
+    Markdown.toHTMLTree( "Intro\n\nFoo: Bar  \n{: .aclass }", "Maruku" ),
+    [ "html", [ "p", "Intro" ], [ "p", { "class": "aclass" }, "Foo: Bar  " ] ],
+    "block_meta preserves lineNumber so later paragraphs are not document_meta" );
+
+  t.equivalent(
+    Markdown.toHTMLTree( "[id]: http://example.com\n{: .aclass }", "Maruku" ),
+    [ "html" ],
+    "block_meta does not throw when stripped block is referenceDefn" );
+});

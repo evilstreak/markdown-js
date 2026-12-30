@@ -3,7 +3,8 @@ define(['../markdown_helpers', './dialect_helpers', './gruber', '../parser'], fu
 
   var Maruku = DialectHelpers.subclassDialect( Gruber ),
       extract_attr = MarkdownHelpers.extract_attr,
-      forEach = MarkdownHelpers.forEach;
+      forEach = MarkdownHelpers.forEach,
+      mk_block = MarkdownHelpers.mk_block;
 
   Maruku.processMetaHash = function processMetaHash( meta_string ) {
     var meta = split_meta_hash( meta_string ),
@@ -126,8 +127,12 @@ define(['../markdown_helpers', './dialect_helpers', './gruber', '../parser'], fu
     }
 
     // pull the meta hash off the block and process what's left
-    var b = block.replace( /\n.*$/, "" ),
+    var b = mk_block( block.replace( /\n.*$/, "" ), block.trailing, block.lineNumber ),
         result = this.processBlock( b, [] );
+
+    // bail if processing produced no nodes (e.g. document_meta or referenceDefn)
+    if ( !result.length )
+      return result;
 
     // get or make the attributes hash
     hash = extract_attr( result[ 0 ] );
